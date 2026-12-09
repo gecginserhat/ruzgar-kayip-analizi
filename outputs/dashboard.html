@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rüzgar Türbini Kayıp Dashboard — 2018</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f7f9; --surface-1: #ffffff; --border: #e4e7eb;
+  --text-primary: #191919; --text-secondary: #5f6670; --grid: #ececec;
+  --series-1: #257de0; --series-2: #f47230; --ref: #c9cdd2; --accent-bg: #e8f1fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --series-1: #338ced; --series-2: #e76624; --ref: #4a4a4a; --accent-bg: #1b2a3d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Calibri, Arial, sans-serif; }
+.viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh; padding: 24px 32px 40px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.alt { color: var(--text-secondary); font-size: 13px; margin: 0 0 18px; }
+.kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kart { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.kart-et { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+.kart-deger { font-size: 26px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.kart-alt { font-size: 12px; color: var(--text-secondary); }
+.filtre { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin: 4px 0 14px; font-size: 13px; color: var(--text-secondary); }
+.secim { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.secim button { white-space: nowrap; border: 0; background: var(--surface-1); color: var(--text-primary); padding: 6px 12px; font: inherit; cursor: pointer; }
+.secim button[aria-pressed="true"] { background: var(--series-1); color: #fff; }
+.izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 14px; }
+.panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px 10px; position: relative; }
+.panel h2 { font-size: 15px; margin: 0 0 2px; }
+.panel p.not { font-size: 12px; color: var(--text-secondary); margin: 0 0 6px; }
+.lejant { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+.lejant span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+svg { width: 100%; height: auto; display: block; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 11px; font-family: inherit; }
+.ipucu { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.12); opacity: 0; transition: opacity .08s; z-index: 10; line-height: 1.5; }
+.ipucu b { font-size: 13px; }
+.buyuk { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.duyar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.duyar label { font-size: 12px; color: var(--text-secondary); display: block; margin: 8px 0 4px; }
+.sonuc { background: var(--accent-bg); border-radius: 10px; padding: 14px; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+details { margin-top: 14px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; }
+summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.dipnot { font-size: 11px; color: var(--text-secondary); margin-top: 16px; line-height: 1.6; }
+.cubuk:hover, .cubuk.etkin { opacity: .8; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <h1>Rüzgar türbini üretim kaybı — 2018</h1>
+  <p class="alt">Tek türbin · 10 dakikalık SCADA (50.530 kayıt) × EPİAŞ saatlik PTF · Brüt kayıp = Σ max(teorik − gerçek, 0)</p>
+
+  <div class="kartlar"><div class="kart"><div class="kart-et">Performans oranı</div><div class="kart-deger">%87,6</div><div class="kart-alt">teorik 12.566,6 MWh · gerçek 11.012,9 MWh</div></div>
+<div class="kart"><div class="kart-et">Brüt kayıp</div><div class="kart-deger">1.600,0 MWh</div><div class="kart-alt">duruş %28,6 · düşük perf. %71,4</div></div>
+<div class="kart"><div class="kart-et">Kayıp TL</div><div class="kart-deger">360.842 TL</div><div class="kart-alt">saatlik PTF ile · 225,53 TL/MWh</div></div>
+<div class="kart"><div class="kart-et">Kapasite faktörü</div><div class="kart-deger">%36,3</div><div class="kart-alt">nominal 3,6 MW · veri olan saatler</div></div>
+<div class="kart"><div class="kart-et">Duruş</div><div class="kart-deger">400,0 saat</div><div class="kart-alt">kullanılabilirlik %94,1</div></div></div>
+
+  <div class="filtre">
+    <span>Kayıp birimi
+      <span class="secim" id="birim"><button aria-pressed="true" data-v="mwh">MWh</button><button aria-pressed="false" data-v="tl">TL</button></span>
+    </span>
+    <span>Ay sıralaması
+      <span class="secim" id="sira"><button aria-pressed="true" data-v="takvim">Takvim</button><button aria-pressed="false" data-v="pareto">Pareto (büyükten küçüğe)</button></span>
+    </span>
+  </div>
+
+  <div class="izgara">
+    <div class="panel">
+      <h2>Aylık teorik ve gerçekleşen üretim</h2>
+      <p class="not">Çubukların üzerine gelin: performans oranı ve kapasite faktörü</p>
+      <div class="lejant"><span style="--c: var(--ref)">Teorik üretim</span><span style="--c: var(--series-1)">Gerçekleşen üretim</span></div>
+      <svg id="g1" viewBox="0 0 560 260" role="img" aria-label="Aylık teorik ve gerçekleşen üretim"></svg>
+    </div>
+    <div class="panel">
+      <h2>Aylık kayıp, türe göre</h2>
+      <p class="not" id="g2not">Pareto sıralamasında çubuk üstü etiket kümülatif paydır</p>
+      <div class="lejant"><span style="--c: var(--series-1)">Duruş kaybı</span><span style="--c: var(--series-2)">Düşük performans kaybı</span></div>
+      <svg id="g2" viewBox="0 0 560 260" role="img" aria-label="Aylık kayıp"></svg>
+    </div>
+    <div class="panel">
+      <h2>Kayıp, rüzgar hızı aralığına göre (MWh, Pareto)</h2>
+      <p class="not">Kaybın çoğu güç eğrisinin dik olduğu orta rüzgarlarda</p>
+      <div class="lejant"><span style="--c: var(--series-1)">Duruş kaybı</span><span style="--c: var(--series-2)">Düşük performans kaybı</span></div>
+      <svg id="g3" viewBox="0 0 560 260" role="img" aria-label="Rüzgar aralığına göre kayıp"></svg>
+    </div>
+    <div class="panel">
+      <h2>Bakım alarmı: senaryolar ve önlenebilir kayıp</h2>
+      <p class="not">Kural: art arda 1 saat boyunca üretim &lt; teorik × %X (teorik ≥ 180 kW iken)</p>
+      <div class="duyar">
+        <div>
+          <div class="lejant"><span style="--c: var(--series-1)">Süren olay</span><span style="--c: var(--ref)">Kendiliğinden düzelen</span></div>
+          <svg id="g4" viewBox="0 0 260 220" role="img" aria-label="Senaryolara göre alarm sayısı"></svg>
+        </div>
+        <div>
+          <label>Alarmdan müdahaleye süre (S2)</label>
+          <span class="secim" id="mud"></span>
+          <label>Müdahaleyle giderilebilen kayıp payı</label>
+          <span class="secim" id="bas"></span>
+          <div class="sonuc">
+            <div class="kart-et">Yıllık önlenebilir kayıp</div>
+            <div class="buyuk" id="onl_tl"></div>
+            <div class="kart-alt" id="onl_mwh"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>Tablo görünümü (aylık)</summary>
+    <table id="tablo"><thead><tr><th>Ay</th><th>Teorik MWh</th><th>Gerçek MWh</th><th>Perf. oranı</th><th>Duruş kaybı MWh</th><th>Düşük perf. MWh</th><th>Kayıp TL</th><th>Duruş saati</th></tr></thead><tbody></tbody></table>
+  </details>
+
+  <p class="dipnot">
+    Varsayımlar: teorik güç eğrisi ulaşılabilir üretimdir; kaybedilen enerji saatlik PTF'den satılabilirdi; nominal güç verideki en yüksek
+    üretimden (3.618,7 kW) 3.600 kW alındı; duruş = rüzgar ≥ 3,4 m/s ve üretim ≤ 1 kW;
+    eksik 338,3 saatlik SCADA verisi analiz dışıdır, kayıplar alt sınırdır. Önlenebilir kayıp = alarmdan seçilen müdahale süresi
+    sonrasında süren kaybın seçilen payı (baz: 4 saat, %75). Kaynak: Kaggle Wind Turbine SCADA Dataset, EPİAŞ Şeffaflık Platformu.
+  </p>
+  <div class="ipucu" id="ipucu" role="status"></div>
+</div>
+
+<script>
+const V = {"aylar": [{"kum_mwh": "%21", "ay": "Ocak", "kisa": "Oca", "teorik": 1175.183015, "uretim": 841.749467, "durus_mwh": 222.08608, "dusuk_mwh": 118.966915, "durus_tl": 40085.031939, "dusuk_tl": 21692.743904, "f": {"teorik": "1.175,2", "uretim": "841,7", "po": "%71,6", "kayip_mwh": "341,1", "kayip_tl": "61.778", "durus_mwh": "222,1", "dusuk_mwh": "119,0", "durus_tl": "40.085", "dusuk_tl": "21.693", "durus_saat": "109,7", "kf": "%36,8"}}, {"kum_mwh": "%54", "ay": "Şubat", "kisa": "Şub", "teorik": 1150.941088, "uretim": 1010.255807, "durus_mwh": 80.78123, "dusuk_mwh": 68.027964, "durus_tl": 14706.785872, "dusuk_tl": 11277.800312, "f": {"teorik": "1.150,9", "uretim": "1.010,3", "po": "%87,8", "kayip_mwh": "148,8", "kayip_tl": "25.985", "durus_mwh": "80,8", "dusuk_mwh": "68,0", "durus_tl": "14.707", "dusuk_tl": "11.278", "durus_saat": "55,0", "kf": "%41,8"}}, {"kum_mwh": "%78", "ay": "Mart", "kisa": "Mar", "teorik": 1544.064013, "uretim": 1452.264566, "durus_mwh": 18.006741, "dusuk_mwh": 77.076748, "durus_tl": 3055.701569, "dusuk_tl": 12237.179283, "f": {"teorik": "1.544,1", "uretim": "1.452,3", "po": "%94,1", "kayip_mwh": "95,1", "kayip_tl": "15.293", "durus_mwh": "18,0", "dusuk_mwh": "77,1", "durus_tl": "3.056", "dusuk_tl": "12.237", "durus_saat": "37,0", "kf": "%54,2"}}, {"kum_mwh": "%72", "ay": "Nisan", "kisa": "Nis", "teorik": 685.707677, "uretim": 591.477386, "durus_mwh": 26.87909, "dusuk_mwh": 70.055976, "durus_tl": 4204.99094, "dusuk_tl": 13598.845652, "f": {"teorik": "685,7", "uretim": "591,5", "po": "%86,3", "kayip_mwh": "96,9", "kayip_tl": "17.804", "durus_mwh": "26,9", "dusuk_mwh": "70,1", "durus_tl": "4.205", "dusuk_tl": "13.599", "durus_saat": "32,3", "kf": "%22,9"}}, {"kum_mwh": "%84", "ay": "Mayıs", "kisa": "May", "teorik": 711.990957, "uretim": 620.592569, "durus_mwh": 5.980866, "dusuk_mwh": 86.42517, "durus_tl": 1065.734408, "dusuk_tl": 15634.53346, "f": {"teorik": "712,0", "uretim": "620,6", "po": "%87,2", "kayip_mwh": "92,4", "kayip_tl": "16.700", "durus_mwh": "6,0", "dusuk_mwh": "86,4", "durus_tl": "1.066", "dusuk_tl": "15.635", "durus_saat": "17,7", "kf": "%23,2"}}, {"kum_mwh": "%60", "ay": "Haziran", "kisa": "Haz", "teorik": 806.04864, "uretim": 704.309711, "durus_mwh": 2.083731, "dusuk_mwh": 100.627156, "durus_tl": 327.058333, "dusuk_tl": 18886.318003, "f": {"teorik": "806,0", "uretim": "704,3", "po": "%87,4", "kayip_mwh": "102,7", "kayip_tl": "19.213", "durus_mwh": "2,1", "dusuk_mwh": "100,6", "durus_tl": "327", "dusuk_tl": "18.886", "durus_saat": "8,3", "kf": "%27,7"}}, {"kum_mwh": "%100", "ay": "Temmuz", "kisa": "Tem", "teorik": 434.27972, "uretim": 354.898759, "durus_mwh": 2.498078, "dusuk_mwh": 77.424296, "durus_tl": 502.553092, "dusuk_tl": 15962.576907, "f": {"teorik": "434,3", "uretim": "354,9", "po": "%81,7", "kayip_mwh": "79,9", "kayip_tl": "16.465", "durus_mwh": "2,5", "dusuk_mwh": "77,4", "durus_tl": "503", "dusuk_tl": "15.963", "durus_saat": "13,3", "kf": "%13,3"}}, {"kum_mwh": "%45", "ay": "Ağustos", "kisa": "Ağu", "teorik": 1637.677134, "uretim": 1458.91427, "durus_mwh": 16.010911, "dusuk_mwh": 163.656798, "durus_tl": 4492.878703, "dusuk_tl": 48645.253879, "f": {"teorik": "1.637,7", "uretim": "1.458,9", "po": "%89,1", "kayip_mwh": "179,7", "kayip_tl": "53.138", "durus_mwh": "16,0", "dusuk_mwh": "163,7", "durus_tl": "4.493", "dusuk_tl": "48.645", "durus_saat": "8,2", "kf": "%54,9"}}, {"kum_mwh": "%95", "ay": "Eylül", "kisa": "Eyl", "teorik": 1035.546397, "uretim": 952.98991, "durus_mwh": 1.609403, "dusuk_mwh": 82.825999, "durus_tl": 559.302131, "dusuk_tl": 27378.563622, "f": {"teorik": "1.035,5", "uretim": "953,0", "po": "%92,0", "kayip_mwh": "84,4", "kayip_tl": "27.938", "durus_mwh": "1,6", "dusuk_mwh": "82,8", "durus_tl": "559", "dusuk_tl": "27.379", "durus_saat": "6,0", "kf": "%39,7"}}, {"kum_mwh": "%90", "ay": "Ekim", "kisa": "Eki", "teorik": 1044.013052, "uretim": 958.331046, "durus_mwh": 0.8570180000000001, "dusuk_mwh": 87.780871, "durus_tl": 299.616471, "dusuk_tl": 27618.18548, "f": {"teorik": "1.044,0", "uretim": "958,3", "po": "%91,8", "kayip_mwh": "88,6", "kayip_tl": "27.918", "durus_mwh": "0,9", "dusuk_mwh": "87,8", "durus_tl": "300", "dusuk_tl": "27.618", "durus_saat": "2,5", "kf": "%39,1"}}, {"kum_mwh": "%66", "ay": "Kasım", "kisa": "Kas", "teorik": 1285.684225, "uretim": 1194.906094, "durus_mwh": 7.757556, "dusuk_mwh": 90.453118, "durus_tl": 2356.73951, "dusuk_tl": 26737.919267, "f": {"teorik": "1.285,7", "uretim": "1.194,9", "po": "%92,9", "kayip_mwh": "98,2", "kayip_tl": "29.095", "durus_mwh": "7,8", "dusuk_mwh": "90,5", "durus_tl": "2.357", "dusuk_tl": "26.738", "durus_saat": "6,3", "kf": "%52,4"}}, {"kum_mwh": "%33", "ay": "Aralık", "kisa": "Ara", "teorik": 1055.468449, "uretim": 872.195026, "durus_mwh": 73.611471, "dusuk_mwh": 118.506275, "durus_tl": 19622.568057, "dusuk_tl": 29892.854128, "f": {"teorik": "1.055,5", "uretim": "872,2", "po": "%82,6", "kayip_mwh": "192,1", "kayip_tl": "49.515", "durus_mwh": "73,6", "dusuk_mwh": "118,5", "durus_tl": "19.623", "dusuk_tl": "29.893", "durus_saat": "103,7", "kf": "%32,7"}}], "ruzgar": [{"etiket": "10-11 m/s", "durus": 81.111459, "dusuk": 226.413865, "f": {"kayip": "307,5", "tl": "70.155", "saat": "533,2", "pay": "%19,2", "kum": "%19,2"}}, {"etiket": "9-10 m/s", "durus": 84.740212, "dusuk": 192.194238, "f": {"kayip": "276,9", "tl": "61.498", "saat": "574,0", "pay": "%17,3", "kum": "%36,5"}}, {"etiket": "8-9 m/s", "durus": 63.43426, "dusuk": 147.200617, "f": {"kayip": "210,6", "tl": "46.188", "saat": "672,8", "pay": "%13,2", "kum": "%49,7"}}, {"etiket": "11-12 m/s", "durus": 40.026427, "dusuk": 149.441954, "f": {"kayip": "189,5", "tl": "45.554", "saat": "454,2", "pay": "%11,8", "kum": "%61,5"}}, {"etiket": "7-8 m/s", "durus": 40.037234, "dusuk": 111.385971, "f": {"kayip": "151,4", "tl": "35.217", "saat": "780,0", "pay": "%9,5", "kum": "%71,0"}}, {"etiket": "6-7 m/s", "durus": 36.544996, "dusuk": 82.071854, "f": {"kayip": "118,6", "tl": "27.514", "saat": "813,5", "pay": "%7,4", "kum": "%78,4"}}, {"etiket": "13-15 m/s", "durus": 44.4, "dusuk": 47.283464, "f": {"kayip": "91,7", "tl": "18.575", "saat": "445,8", "pay": "%5,7", "kum": "%84,1"}}, {"etiket": "12-13 m/s", "durus": 19.061754, "dusuk": 61.814119, "f": {"kayip": "80,9", "tl": "18.575", "saat": "370,8", "pay": "%5,1", "kum": "%89,2"}}, {"etiket": "5-6 m/s", "durus": 16.480424, "dusuk": 51.273866, "f": {"kayip": "67,8", "tl": "15.751", "saat": "690,2", "pay": "%4,2", "kum": "%93,4"}}, {"etiket": "15-20 m/s", "durus": 13.799999999999999, "dusuk": 30.654081, "f": {"kayip": "44,5", "tl": "8.221", "saat": "417,3", "pay": "%2,8", "kum": "%96,2"}}, {"etiket": "4-5 m/s", "durus": 11.598762, "dusuk": 27.636168, "f": {"kayip": "39,2", "tl": "8.987", "saat": "653,0", "pay": "%2,5", "kum": "%98,7"}}, {"etiket": "3-4 m/s", "durus": 6.926647, "dusuk": 13.087245, "f": {"kayip": "20,0", "tl": "4.407", "saat": "679,5", "pay": "%1,3", "kum": "%99,9"}}, {"etiket": "20-30 m/s", "durus": 0.0, "dusuk": 1.369844, "f": {"kayip": "1,4", "tl": "199", "saat": "45,8", "pay": "%0,1", "kum": "%100,0"}}], "senaryolar": [{"kod": "S1", "ad": "Duruş odaklı (%10)", "alarm": 48, "kend": 20, "onerilen": false, "f": {"alarm": "48", "kend": "20", "kend_oran": "%42", "erken": "370,5", "onl_mwh": "170,6", "onl_tl": "33.231", "alarm_basi": "692"}}, {"kod": "S2", "ad": "Dengeli (%50)", "alarm": 49, "kend": 22, "onerilen": true, "f": {"alarm": "49", "kend": "22", "kend_oran": "%45", "erken": "520,8", "onl_mwh": "280,1", "onl_tl": "54.818", "alarm_basi": "1.119"}}, {"kod": "S3", "ad": "Hassas (%80)", "alarm": 261, "kend": 165, "onerilen": false, "f": {"alarm": "261", "kend": "165", "kend_oran": "%63", "erken": "596,2", "onl_mwh": "304,9", "onl_tl": "60.973", "alarm_basi": "234"}}], "duyarlilik": [{"r": 1, "b": 0.5, "tl": 46310.266382, "f_tl": "46.310", "f_mwh": "233,3"}, {"r": 1, "b": 0.75, "tl": 69465.399573, "f_tl": "69.465", "f_mwh": "349,9"}, {"r": 1, "b": 1.0, "tl": 92620.532764, "f_tl": "92.621", "f_mwh": "466,5"}, {"r": 2, "b": 0.5, "tl": 42296.245906, "f_tl": "42.296", "f_mwh": "214,4"}, {"r": 2, "b": 0.75, "tl": 63444.368858999995, "f_tl": "63.444", "f_mwh": "321,6"}, {"r": 2, "b": 1.0, "tl": 84592.491812, "f_tl": "84.592", "f_mwh": "428,8"}, {"r": 4, "b": 0.5, "tl": 36545.1198785, "f_tl": "36.545", "f_mwh": "186,7"}, {"r": 4, "b": 0.75, "tl": 54817.67981775, "f_tl": "54.818", "f_mwh": "280,1"}, {"r": 4, "b": 1.0, "tl": 73090.239757, "f_tl": "73.090", "f_mwh": "373,4"}, {"r": 8, "b": 0.5, "tl": 27933.653718499998, "f_tl": "27.934", "f_mwh": "146,1"}, {"r": 8, "b": 0.75, "tl": 41900.48057775, "f_tl": "41.900", "f_mwh": "219,1"}, {"r": 8, "b": 1.0, "tl": 55867.307436999996, "f_tl": "55.867", "f_mwh": "292,2"}, {"r": 24, "b": 0.5, "tl": 13172.9896825, "f_tl": "13.173", "f_mwh": "75,5"}, {"r": 24, "b": 0.75, "tl": 19759.484523749998, "f_tl": "19.759", "f_mwh": "113,3"}, {"r": 24, "b": 1.0, "tl": 26345.979365, "f_tl": "26.346", "f_mwh": "151,1"}], "baz": {"r": 4, "b": 0.75}, "mudahale": [1, 2, 4, 8, 24], "basari": [0.5, 0.75, 1.0], "basari_f": ["%50", "%75", "%100"], "kayip_mwh_toplam": 1599.9894610000001};
+const durum = { birim: "mwh", sira: "takvim", r: V.baz.r, b: V.baz.b };
+const ipucu = document.getElementById("ipucu");
+const NS = "http://www.w3.org/2000/svg";
+const sayi = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
+
+function el(ad, at, ebeveyn) {
+  const e = document.createElementNS(NS, ad);
+  for (const k in at) e.setAttribute(k, at[k]);
+  if (ebeveyn) ebeveyn.appendChild(e);
+  return e;
+}
+function goster(ev, html) {
+  ipucu.innerHTML = html; ipucu.style.opacity = 1;
+  const x = Math.min(ev.clientX + 14, window.innerWidth - ipucu.offsetWidth - 8);
+  ipucu.style.left = x + "px"; ipucu.style.top = (ev.clientY + 14) + "px";
+}
+function gizle() { ipucu.style.opacity = 0; }
+function guzelUst(m) {
+  const ust = Math.pow(10, Math.floor(Math.log10(m)));
+  for (const k of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (k * ust >= m) return k * ust;
+  return m;
+}
+function eksen(svg, ymax, W, H, sol, alt) {
+  const ust = guzelUst(ymax);
+  for (let i = 0; i <= 4; i++) {
+    const v = ust * i / 4, y = H - alt - (H - alt - 10) * i / 4;
+    el("line", { x1: sol, x2: W - 6, y1: y, y2: y, stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    const t = el("text", { x: sol - 6, y: y + 4, "text-anchor": "end" }, svg); t.textContent = sayi.format(v);
+  }
+  return ust;
+}
+// Yığılmış / gruplu çubuk çizici. seriler: [{deger: fn, renk}], hover: fn(d) -> html, ust_etiket: fn(d) -> metin
+function cubukCiz(id, veri, kat, seriler, { gruplu = false, hover, ust_etiket, ymax }) {
+  const svg = document.getElementById(id); svg.innerHTML = "";
+  const W = 560, H = 260, sol = 52, alt = 26;
+  const toplam = d => seriler.reduce((a, s) => a + s.deger(d), 0);
+  const maks = ymax || Math.max(...veri.map(d => gruplu ? Math.max(...seriler.map(s => s.deger(d))) : toplam(d)));
+  const ust = eksen(svg, maks * 1.08, W, H, sol, alt);
+  const bant = (W - sol - 6) / veri.length, cg = bant * 0.62;
+  const yy = v => (H - alt - 10) * v / ust;
+  veri.forEach((d, i) => {
+    const x0 = sol + i * bant + (bant - cg) / 2;
+    let taban = H - alt;
+    const grup = el("g", { class: "cubuk" }, svg);
+    seriler.forEach((s, j) => {
+      const h = yy(s.deger(d));
+      const w = gruplu ? cg / seriler.length - 1 : cg;
+      const x = gruplu ? x0 + j * (w + 2) : x0;
+      const y = gruplu ? H - alt - h : taban - h;
+      if (h > 0) el("rect", { x, y, width: w, height: Math.max(h - (gruplu ? 0 : 1), 0), rx: Math.min(3, w / 2), fill: s.renk }, grup);
+      if (!gruplu) taban -= h;
+    });
+    const t = el("text", { x: sol + i * bant + bant / 2, y: H - 8, "text-anchor": "middle" }, svg); t.textContent = kat(d);
+    if (ust_etiket) {
+      const e = el("text", { x: sol + i * bant + bant / 2, y: (gruplu ? H - alt - yy(Math.max(...seriler.map(s => s.deger(d)))) : taban) - 4, "text-anchor": "middle" }, svg);
+      e.textContent = ust_etiket(d, i);
+    }
+    const hedef = el("rect", { x: sol + i * bant, y: 0, width: bant, height: H - alt, fill: "transparent" }, svg);
+    hedef.addEventListener("mousemove", ev => { grup.classList.add("etkin"); goster(ev, hover(d)); });
+    hedef.addEventListener("mouseleave", () => { grup.classList.remove("etkin"); gizle(); });
+  });
+}
+
+function g1() {
+  cubukCiz("g1", V.aylar, d => d.kisa,
+    [{ deger: d => d.teorik, renk: "var(--ref)" }, { deger: d => d.uretim, renk: "var(--series-1)" }],
+    { gruplu: true, hover: d => `<b>${d.ay}</b><br>Teorik: ${d.f.teorik} MWh<br>Gerçek: ${d.f.uretim} MWh<br>Performans oranı: ${d.f.po}<br>Kapasite faktörü: ${d.f.kf}` });
+}
+function g2() {
+  const tl = durum.birim === "tl";
+  let v = V.aylar.slice();
+  const top = d => tl ? d.durus_tl + d.dusuk_tl : d.durus_mwh + d.dusuk_mwh;
+  if (durum.sira === "pareto") v.sort((a, b) => top(b) - top(a));
+  const genel = v.reduce((a, d) => a + top(d), 0);
+  let kum = 0;
+  const kumler = v.map(d => (kum += top(d)) / genel);
+  cubukCiz("g2", v, d => d.kisa,
+    [{ deger: d => tl ? d.durus_tl : d.durus_mwh, renk: "var(--series-1)" }, { deger: d => tl ? d.dusuk_tl : d.dusuk_mwh, renk: "var(--series-2)" }],
+    { hover: d => `<b>${d.ay}</b><br>Duruş: ${d.f.durus_mwh} MWh · ${d.f.durus_tl} TL<br>Düşük performans: ${d.f.dusuk_mwh} MWh · ${d.f.dusuk_tl} TL<br>Toplam: ${d.f.kayip_mwh} MWh · ${d.f.kayip_tl} TL<br>Duruş saati: ${d.f.durus_saat}`,
+       ust_etiket: durum.sira === "pareto" ? (d, i) => (tl ? "%" + Math.round(kumler[i] * 100) : d.kum_mwh) : null });
+}
+function g3() {
+  cubukCiz("g3", V.ruzgar, d => d.etiket.replace(" m/s", ""),
+    [{ deger: d => d.durus, renk: "var(--series-1)" }, { deger: d => d.dusuk, renk: "var(--series-2)" }],
+    { hover: d => `<b>${d.etiket}</b><br>Kayıp: ${d.f.kayip} MWh · ${d.f.tl} TL<br>Pay: ${d.f.pay} · kümülatif ${d.f.kum}<br>Bu aralıkta geçen süre: ${d.f.saat} saat`,
+       ust_etiket: (d) => d.f.kum.replace(/,\d$/, "") });
+}
+function g4() {
+  const svg = document.getElementById("g4"); svg.innerHTML = "";
+  const W = 260, H = 220, sol = 36, alt = 34, maks = guzelUst(Math.max(...V.senaryolar.map(s => s.alarm)) * 1.1);
+  for (let i = 0; i <= 4; i++) {
+    const y = H - alt - (H - alt - 14) * i / 4;
+    el("line", { x1: sol, x2: W, y1: y, y2: y, stroke: "var(--grid)" }, svg);
+    el("text", { x: sol - 5, y: y + 4, "text-anchor": "end" }, svg).textContent = sayi.format(maks * i / 4);
+  }
+  const bant = (W - sol) / V.senaryolar.length, cg = bant * 0.55, yy = v => (H - alt - 14) * v / maks;
+  V.senaryolar.forEach((s, i) => {
+    const x = sol + i * bant + (bant - cg) / 2, hs = yy(s.alarm - s.kend), hk = yy(s.kend);
+    const g = el("g", { class: "cubuk" }, svg);
+    el("rect", { x, y: H - alt - hs, width: cg, height: hs, rx: 3, fill: "var(--series-1)" }, g);
+    el("rect", { x, y: H - alt - hs - hk, width: cg, height: Math.max(hk - 1, 0), rx: 3, fill: "var(--ref)" }, g);
+    el("text", { x: x + cg / 2, y: H - alt - hs - hk - 5, "text-anchor": "middle", "font-weight": s.onerilen ? 700 : 400 }, svg).textContent = s.f.alarm;
+    el("text", { x: x + cg / 2, y: H - 18, "text-anchor": "middle", "font-weight": s.onerilen ? 700 : 400 }, svg).textContent = s.kod + (s.onerilen ? " ★" : "");
+    el("text", { x: x + cg / 2, y: H - 5, "text-anchor": "middle" }, svg).textContent = s.ad.match(/\((.*)\)/)[1];
+    const h = el("rect", { x: sol + i * bant, y: 0, width: bant, height: H - alt, fill: "transparent" }, svg);
+    h.addEventListener("mousemove", ev => { g.classList.add("etkin"); goster(ev,
+      `<b>${s.kod} — ${s.ad}</b>${s.onerilen ? " (önerilen)" : ""}<br>Alarm/yıl: ${s.f.alarm} · kendiliğinden düzelen: ${s.f.kend} (${s.f.kend_oran})<br>Erken yakalanan: ${s.f.erken} MWh<br>Önlenebilir (baz): ${s.f.onl_mwh} MWh · ${s.f.onl_tl} TL<br>Alarm başına: ${s.f.alarm_basi} TL`); });
+    h.addEventListener("mouseleave", () => { g.classList.remove("etkin"); gizle(); });
+  });
+}
+function duyar() {
+  const x = V.duyarlilik.find(d => d.r === durum.r && d.b === durum.b);
+  document.getElementById("onl_tl").textContent = x.f_tl + " TL";
+  const baz = durum.r === V.baz.r && durum.b === V.baz.b;
+  document.getElementById("onl_mwh").textContent = x.f_mwh + " MWh / yıl" + (baz ? " · baz senaryo" : "");
+}
+function secimKur(id, secenekler, etiketler, anahtar, cb) {
+  const k = document.getElementById(id);
+  if (!k.children.length) secenekler.forEach((v, i) => {
+    const b = document.createElement("button"); b.textContent = etiketler[i]; b.dataset.v = v; k.appendChild(b);
+  });
+  const guncelle = () => [...k.children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v) === String(durum[anahtar])));
+  k.addEventListener("click", e => {
+    if (e.target.tagName !== "BUTTON") return;
+    const v = e.target.dataset.v; durum[anahtar] = isNaN(+v) ? v : +v; guncelle(); cb();
+  });
+  guncelle();
+}
+function tablo() {
+  document.querySelector("#tablo tbody").innerHTML = V.aylar.map(d =>
+    `<tr><td>${d.ay}</td><td>${d.f.teorik}</td><td>${d.f.uretim}</td><td>${d.f.po}</td><td>${d.f.durus_mwh}</td><td>${d.f.dusuk_mwh}</td><td>${d.f.kayip_tl}</td><td>${d.f.durus_saat}</td></tr>`).join("");
+}
+secimKur("birim", ["mwh", "tl"], ["MWh", "TL"], "birim", g2);
+secimKur("sira", ["takvim", "pareto"], ["Takvim", "Pareto (büyükten küçüğe)"], "sira", g2);
+secimKur("mud", V.mudahale, V.mudahale.map(r => r + " sa"), "r", duyar);
+secimKur("bas", V.basari, V.basari_f, "b", duyar);
+g1(); g2(); g3(); g4(); duyar(); tablo();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "maks_uretim_kw": 3618.73,
+  "nominal_kw": 3600.0,
+  "nominal_mw": 3.6,
+  "teorik_egri_maks_kw": 3600.0,
+  "cutin_teorik_ms": 3.0,
+  "cutin_gozlenen_ms": 3.4,
+  "sifir_uretim_esigi_kw": 1.0,
+  "duruş_tanimi": "rüzgar hızı ≥ 3.4 m/s VE üretim ≤ 1.0 kW"
+}

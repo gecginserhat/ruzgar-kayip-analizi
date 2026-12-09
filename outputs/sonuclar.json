@@ -1,0 +1,939 @@
+{
+  "esikler": {
+    "maks_uretim_kw": 3618.73,
+    "nominal_kw": 3600.0,
+    "nominal_mw": 3.6,
+    "teorik_egri_maks_kw": 3600.0,
+    "cutin_teorik_ms": 3.0,
+    "cutin_gozlenen_ms": 3.4,
+    "sifir_uretim_esigi_kw": 1.0,
+    "duruş_tanimi": "rüzgar hızı ≥ 3.4 m/s VE üretim ≤ 1.0 kW"
+  },
+  "kalite": {
+    "scada_kayit": 50530,
+    "beklenen_kayit": 52560,
+    "eksik_kayit": 2030,
+    "eksik_saat": 338.3333333333333,
+    "eksik_oran": 0.038622526636225264,
+    "eksik_blok": 32,
+    "eksik_blok_1saat_ustu": 16,
+    "tekrar_zaman": 0,
+    "negatif_kayit": 57,
+    "negatif_min_kw": -2.47140502929687,
+    "nominal_asan_kayit": 2881,
+    "fiziksel_disi": 0,
+    "aykiri_alt": 1996,
+    "aykiri_ust": 242,
+    "tavan_suphesi": 164,
+    "ptf_saat": 8760,
+    "ptf_eslesmeyen_kayit": 0,
+    "ptf_ort": 231.63636187214613,
+    "ptf_min": 0.0,
+    "ptf_maks": 375.79,
+    "ptf_sifir_saat": 4,
+    "ptf_dosya": "PTF-01012018-31122018.xlsx",
+    "ptf_sutunlar": [
+      "Tarih",
+      "Saat",
+      "PTF (TL/MWh)"
+    ],
+    "sifir_ve_alti_kayit": 3514,
+    "sifir_histogram": [
+      {
+        "aralik": "(0, 1] kW",
+        "kayit": 31
+      },
+      {
+        "aralik": "(1, 5] kW",
+        "kayit": 105
+      },
+      {
+        "aralik": "(5, 10] kW",
+        "kayit": 131
+      },
+      {
+        "aralik": "(10, 20] kW",
+        "kayit": 290
+      },
+      {
+        "aralik": "(20, 50] kW",
+        "kayit": 804
+      },
+      {
+        "aralik": "(50, 100] kW",
+        "kayit": 1211
+      }
+    ],
+    "duyarlilik_cutin": [
+      {
+        "cutin": 3.0,
+        "durus_saat": 590.8333333333334,
+        "durus_kaybi_mwh": 463.0489948200875
+      },
+      {
+        "cutin": 3.4,
+        "durus_saat": 400.0,
+        "durus_kaybi_mwh": 458.1621593002923
+      },
+      {
+        "cutin": 4.0,
+        "durus_saat": 298.6666666666667,
+        "durus_kaybi_mwh": 451.23550725134055
+      }
+    ],
+    "cutin_tablosu": [
+      {
+        "hiz": 2.9,
+        "medyan_kw": 0.0,
+        "sifir_payi": 0.7711670480549199
+      },
+      {
+        "hiz": 3.0,
+        "medyan_kw": 0.0,
+        "sifir_payi": 0.7302904564315352
+      },
+      {
+        "hiz": 3.1,
+        "medyan_kw": 0.0,
+        "sifir_payi": 0.6594724220623501
+      },
+      {
+        "hiz": 3.2,
+        "medyan_kw": 0.0,
+        "sifir_payi": 0.6188340807174888
+      },
+      {
+        "hiz": 3.3,
+        "medyan_kw": 0.0,
+        "sifir_payi": 0.5707547169811321
+      },
+      {
+        "hiz": 3.4,
+        "medyan_kw": 6.63353300094604,
+        "sifir_payi": 0.46684350132625996
+      },
+      {
+        "hiz": 3.5,
+        "medyan_kw": 22.3444595336914,
+        "sifir_payi": 0.3798449612403101
+      },
+      {
+        "hiz": 3.6,
+        "medyan_kw": 37.5019989013671,
+        "sifir_payi": 0.27989821882951654
+      },
+      {
+        "hiz": 3.7,
+        "medyan_kw": 52.8198585510253,
+        "sifir_payi": 0.20610687022900764
+      },
+      {
+        "hiz": 3.8,
+        "medyan_kw": 68.9638404846191,
+        "sifir_payi": 0.125
+      },
+      {
+        "hiz": 3.9,
+        "medyan_kw": 79.29162979125971,
+        "sifir_payi": 0.12299465240641712
+      },
+      {
+        "hiz": 4.0,
+        "medyan_kw": 95.0123825073242,
+        "sifir_payi": 0.11369509043927649
+      }
+    ],
+    "uzun_bloklar": [
+      {
+        "baslangic": "2018-01-26 06:30:00",
+        "bitis": "2018-01-30 14:40:00",
+        "kayit": 625,
+        "saat": 104.16666666666667
+      },
+      {
+        "baslangic": "2018-09-28 21:30:00",
+        "bitis": "2018-10-02 16:30:00",
+        "kayit": 546,
+        "saat": 91.0
+      },
+      {
+        "baslangic": "2018-11-10 21:20:00",
+        "bitis": "2018-11-14 12:00:00",
+        "kayit": 520,
+        "saat": 86.66666666666667
+      },
+      {
+        "baslangic": "2018-10-02 18:20:00",
+        "bitis": "2018-10-03 06:30:00",
+        "kayit": 73,
+        "saat": 12.166666666666666
+      },
+      {
+        "baslangic": "2018-10-03 06:50:00",
+        "bitis": "2018-10-03 14:10:00",
+        "kayit": 44,
+        "saat": 7.333333333333333
+      },
+      {
+        "baslangic": "2018-06-04 06:50:00",
+        "bitis": "2018-06-04 13:10:00",
+        "kayit": 38,
+        "saat": 6.333333333333333
+      },
+      {
+        "baslangic": "2018-06-27 08:50:00",
+        "bitis": "2018-06-27 14:00:00",
+        "kayit": 31,
+        "saat": 5.166666666666667
+      },
+      {
+        "baslangic": "2018-08-17 06:30:00",
+        "bitis": "2018-08-17 10:10:00",
+        "kayit": 22,
+        "saat": 3.6666666666666665
+      },
+      {
+        "baslangic": "2018-10-30 11:10:00",
+        "bitis": "2018-10-30 14:30:00",
+        "kayit": 20,
+        "saat": 3.3333333333333335
+      },
+      {
+        "baslangic": "2018-01-04 09:50:00",
+        "bitis": "2018-01-04 12:40:00",
+        "kayit": 17,
+        "saat": 2.8333333333333335
+      }
+    ]
+  },
+  "parametreler": {
+    "alarm_sure_saat": 1.0,
+    "alarm_min_teorik_kw": 180.0,
+    "alarm_min_teorik_pay": 0.05,
+    "baz_mudahale_saat": 4,
+    "baz_basari": 0.75,
+    "mudahale_secenek": [
+      1,
+      2,
+      4,
+      8,
+      24
+    ],
+    "basari_secenek": [
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "kpi": {
+    "kayit": 50530,
+    "saat_veri": 8421.666666666666,
+    "uretim_mwh": 11012.884611,
+    "teorik_mwh": 12566.604367,
+    "net_acik_mwh": 1553.7197560000004,
+    "net_acik_oran": 0.12363878981342649,
+    "performans_orani": 0.8763612101865735,
+    "kapasite_faktoru": 0.363245748763111,
+    "kapasite_faktoru_8760": 0.34921628015601214,
+    "kayip_mwh": 1599.9894610000001,
+    "fazla_uretim_mwh": 46.269734,
+    "kayip_tl": 360841.734922,
+    "durus_kaybi_mwh": 458.162175,
+    "durus_kaybi_tl": 91278.961025,
+    "dusuk_perf_kaybi_mwh": 1141.8272860000002,
+    "dusuk_perf_kaybi_tl": 269562.773897,
+    "durus_pay": 0.28635324554803426,
+    "dusuk_perf_pay": 0.7136467544519658,
+    "durus_saat": 400.0,
+    "ruzgarli_saat": 6835.333333333333,
+    "kullanilabilirlik": 0.9414805422803082,
+    "uretim_tl": 2560090.746806,
+    "teorik_tl": 2910443.8508510003,
+    "kayip_tl_ort_fiyat": 368421.9883541615,
+    "kayip_birim_deger": 225.52756984816162,
+    "ptf_ort": 231.63636187214613
+  },
+  "aylik": [
+    {
+      "ay_no": 1,
+      "uretim_mwh": 841.749467,
+      "teorik_mwh": 1175.183015,
+      "kayip_mwh": 341.052995,
+      "kayip_tl": 61777.775843,
+      "kayit": 3817,
+      "durus_kaybi_mwh": 222.08608,
+      "dusuk_perf_kaybi_mwh": 118.966915,
+      "durus_kaybi_tl": 40085.031939,
+      "dusuk_perf_kaybi_tl": 21692.743904,
+      "durus_saat": 109.66666666666667,
+      "performans_orani": 0.7162709605703415,
+      "kapasite_faktoru": 0.36754408654265996,
+      "ay": "Ocak"
+    },
+    {
+      "ay_no": 2,
+      "uretim_mwh": 1010.255807,
+      "teorik_mwh": 1150.941088,
+      "kayip_mwh": 148.809194,
+      "kayip_tl": 25984.586184,
+      "kayit": 4032,
+      "durus_kaybi_mwh": 80.78123,
+      "dusuk_perf_kaybi_mwh": 68.027964,
+      "durus_kaybi_tl": 14706.785872,
+      "dusuk_perf_kaybi_tl": 11277.800312,
+      "durus_saat": 55.0,
+      "performans_orani": 0.8777650025124483,
+      "kapasite_faktoru": 0.41759912657076714,
+      "ay": "Şubat"
+    },
+    {
+      "ay_no": 3,
+      "uretim_mwh": 1452.264566,
+      "teorik_mwh": 1544.064013,
+      "kayip_mwh": 95.083489,
+      "kayip_tl": 15292.880852,
+      "kayit": 4463,
+      "durus_kaybi_mwh": 18.006741,
+      "dusuk_perf_kaybi_mwh": 77.076748,
+      "durus_kaybi_tl": 3055.701569,
+      "dusuk_perf_kaybi_tl": 12237.179283,
+      "durus_saat": 37.0,
+      "performans_orani": 0.94054686449065,
+      "kapasite_faktoru": 0.5423349637762342,
+      "ay": "Mart"
+    },
+    {
+      "ay_no": 4,
+      "uretim_mwh": 591.477386,
+      "teorik_mwh": 685.707677,
+      "kayip_mwh": 96.935066,
+      "kayip_tl": 17803.836592,
+      "kayit": 4305,
+      "durus_kaybi_mwh": 26.87909,
+      "dusuk_perf_kaybi_mwh": 70.055976,
+      "durus_kaybi_tl": 4204.99094,
+      "dusuk_perf_kaybi_tl": 13598.845652,
+      "durus_saat": 32.333333333333336,
+      "performans_orani": 0.8625795012063137,
+      "kapasite_faktoru": 0.22898853503677896,
+      "ay": "Nisan"
+    },
+    {
+      "ay_no": 5,
+      "uretim_mwh": 620.592569,
+      "teorik_mwh": 711.990957,
+      "kayip_mwh": 92.406036,
+      "kayip_tl": 16700.267868,
+      "kayit": 4449,
+      "durus_kaybi_mwh": 5.980866,
+      "dusuk_perf_kaybi_mwh": 86.42517,
+      "durus_kaybi_tl": 1065.734408,
+      "dusuk_perf_kaybi_tl": 15634.53346,
+      "durus_saat": 17.666666666666668,
+      "performans_orani": 0.8716298471189713,
+      "kapasite_faktoru": 0.2324839173597063,
+      "ay": "Mayıs"
+    },
+    {
+      "ay_no": 6,
+      "uretim_mwh": 704.309711,
+      "teorik_mwh": 806.04864,
+      "kayip_mwh": 102.710887,
+      "kayip_tl": 19213.376336,
+      "kayit": 4245,
+      "durus_kaybi_mwh": 2.083731,
+      "dusuk_perf_kaybi_mwh": 100.627156,
+      "durus_kaybi_tl": 327.058333,
+      "dusuk_perf_kaybi_tl": 18886.318003,
+      "durus_saat": 8.333333333333334,
+      "performans_orani": 0.8737806579513614,
+      "kapasite_faktoru": 0.2765252104436592,
+      "ay": "Haziran"
+    },
+    {
+      "ay_no": 7,
+      "uretim_mwh": 354.898759,
+      "teorik_mwh": 434.27972,
+      "kayip_mwh": 79.922374,
+      "kayip_tl": 16465.129999,
+      "kayit": 4464,
+      "durus_kaybi_mwh": 2.498078,
+      "dusuk_perf_kaybi_mwh": 77.424296,
+      "durus_kaybi_tl": 502.553092,
+      "dusuk_perf_kaybi_tl": 15962.576907,
+      "durus_saat": 13.333333333333334,
+      "performans_orani": 0.8172123694838893,
+      "kapasite_faktoru": 0.13250401695041816,
+      "ay": "Temmuz"
+    },
+    {
+      "ay_no": 8,
+      "uretim_mwh": 1458.91427,
+      "teorik_mwh": 1637.677134,
+      "kayip_mwh": 179.667709,
+      "kayip_tl": 53138.132582,
+      "kayit": 4425,
+      "durus_kaybi_mwh": 16.010911,
+      "dusuk_perf_kaybi_mwh": 163.656798,
+      "durus_kaybi_tl": 4492.878703,
+      "dusuk_perf_kaybi_tl": 48645.253879,
+      "durus_saat": 8.166666666666666,
+      "performans_orani": 0.8908436465963382,
+      "kapasite_faktoru": 0.5494969001883239,
+      "ay": "Ağustos"
+    },
+    {
+      "ay_no": 9,
+      "uretim_mwh": 952.98991,
+      "teorik_mwh": 1035.546397,
+      "kayip_mwh": 84.435402,
+      "kayip_tl": 27937.865753,
+      "kayit": 4000,
+      "durus_kaybi_mwh": 1.609403,
+      "dusuk_perf_kaybi_mwh": 82.825999,
+      "durus_kaybi_tl": 559.302131,
+      "dusuk_perf_kaybi_tl": 27378.563622,
+      "durus_saat": 6.0,
+      "performans_orani": 0.9202773654187123,
+      "kapasite_faktoru": 0.39707912916666666,
+      "ay": "Eylül"
+    },
+    {
+      "ay_no": 10,
+      "uretim_mwh": 958.331046,
+      "teorik_mwh": 1044.013052,
+      "kayip_mwh": 88.637889,
+      "kayip_tl": 27917.801951,
+      "kayit": 4083,
+      "durus_kaybi_mwh": 0.8570180000000001,
+      "dusuk_perf_kaybi_mwh": 87.780871,
+      "durus_kaybi_tl": 299.616471,
+      "dusuk_perf_kaybi_tl": 27618.18548,
+      "durus_saat": 2.5,
+      "performans_orani": 0.9179301390573037,
+      "kapasite_faktoru": 0.3911874626500122,
+      "ay": "Ekim"
+    },
+    {
+      "ay_no": 11,
+      "uretim_mwh": 1194.906094,
+      "teorik_mwh": 1285.684225,
+      "kayip_mwh": 98.210674,
+      "kayip_tl": 29094.658777,
+      "kayit": 3800,
+      "durus_kaybi_mwh": 7.757556,
+      "dusuk_perf_kaybi_mwh": 90.453118,
+      "durus_kaybi_tl": 2356.73951,
+      "dusuk_perf_kaybi_tl": 26737.919267,
+      "durus_saat": 6.333333333333333,
+      "performans_orani": 0.9293931361722977,
+      "kapasite_faktoru": 0.5240816201754386,
+      "ay": "Kasım"
+    },
+    {
+      "ay_no": 12,
+      "uretim_mwh": 872.195026,
+      "teorik_mwh": 1055.468449,
+      "kayip_mwh": 192.117746,
+      "kayip_tl": 49515.422185,
+      "kayit": 4447,
+      "durus_kaybi_mwh": 73.611471,
+      "dusuk_perf_kaybi_mwh": 118.506275,
+      "durus_kaybi_tl": 19622.568057,
+      "dusuk_perf_kaybi_tl": 29892.854128,
+      "durus_saat": 103.66666666666667,
+      "performans_orani": 0.8263582173643923,
+      "kapasite_faktoru": 0.32688517577392995,
+      "ay": "Aralık"
+    }
+  ],
+  "pareto_ay": [
+    {
+      "etiket": "Ocak",
+      "kayip_mwh": 341.052995,
+      "kayip_tl": 61777.775843,
+      "pay": 0.21315952593015236,
+      "kumulatif_pay": 0.21315952593015236
+    },
+    {
+      "etiket": "Aralık",
+      "kayip_mwh": 192.117746,
+      "kayip_tl": 49515.422185,
+      "pay": 0.12007438216494602,
+      "kumulatif_pay": 0.3332339080950984
+    },
+    {
+      "etiket": "Ağustos",
+      "kayip_mwh": 179.667709,
+      "kayip_tl": 53138.132582,
+      "pay": 0.112293057785335,
+      "kumulatif_pay": 0.4455269658804334
+    },
+    {
+      "etiket": "Şubat",
+      "kayip_mwh": 148.809194,
+      "kayip_tl": 25984.586184,
+      "pay": 0.09300635887126008,
+      "kumulatif_pay": 0.5385333247516935
+    },
+    {
+      "etiket": "Haziran",
+      "kayip_mwh": 102.710887,
+      "kayip_tl": 19213.376336,
+      "pay": 0.06419472721764384,
+      "kumulatif_pay": 0.6027280519693373
+    },
+    {
+      "etiket": "Kasım",
+      "kayip_mwh": 98.210674,
+      "kayip_tl": 29094.658777,
+      "pay": 0.061382075566058986,
+      "kumulatif_pay": 0.6641101275353963
+    },
+    {
+      "etiket": "Nisan",
+      "kayip_mwh": 96.935066,
+      "kayip_tl": 17803.836592,
+      "pay": 0.06058481531460538,
+      "kumulatif_pay": 0.7246949428500017
+    },
+    {
+      "etiket": "Mart",
+      "kayip_mwh": 95.083489,
+      "kayip_tl": 15292.880852,
+      "pay": 0.05942757206698875,
+      "kumulatif_pay": 0.7841225149169905
+    },
+    {
+      "etiket": "Mayıs",
+      "kayip_mwh": 92.406036,
+      "kayip_tl": 16700.267868,
+      "pay": 0.05775415291938601,
+      "kumulatif_pay": 0.8418766678363765
+    },
+    {
+      "etiket": "Ekim",
+      "kayip_mwh": 88.637889,
+      "kayip_tl": 27917.801951,
+      "pay": 0.05539904553158803,
+      "kumulatif_pay": 0.8972757133679645
+    },
+    {
+      "etiket": "Eylül",
+      "kayip_mwh": 84.435402,
+      "kayip_tl": 27937.865753,
+      "pay": 0.05277247385568872,
+      "kumulatif_pay": 0.9500481872236533
+    },
+    {
+      "etiket": "Temmuz",
+      "kayip_mwh": 79.922374,
+      "kayip_tl": 16465.129999,
+      "pay": 0.049951812776346784,
+      "kumulatif_pay": 1.0
+    }
+  ],
+  "pareto_ruzgar": [
+    {
+      "etiket": "10-11 m/s",
+      "kayip_mwh": 307.525324,
+      "kayip_tl": 70154.900513,
+      "saat": 533.1666666666666,
+      "pay": 0.19220459352763195,
+      "kumulatif_pay": 0.19220459352763195,
+      "durus_kaybi_mwh": 81.111459,
+      "dusuk_perf_kaybi_mwh": 226.413865
+    },
+    {
+      "etiket": "9-10 m/s",
+      "kayip_mwh": 276.93445,
+      "kayip_tl": 61497.67383,
+      "saat": 574.0,
+      "pay": 0.17308517134038795,
+      "kumulatif_pay": 0.3652897648680199,
+      "durus_kaybi_mwh": 84.740212,
+      "dusuk_perf_kaybi_mwh": 192.194238
+    },
+    {
+      "etiket": "8-9 m/s",
+      "kayip_mwh": 210.634877,
+      "kayip_tl": 46187.846685,
+      "saat": 672.8333333333334,
+      "pay": 0.13164766527171515,
+      "kumulatif_pay": 0.496937430139735,
+      "durus_kaybi_mwh": 63.43426,
+      "dusuk_perf_kaybi_mwh": 147.200617
+    },
+    {
+      "etiket": "11-12 m/s",
+      "kayip_mwh": 189.468381,
+      "kayip_tl": 45554.436656,
+      "saat": 454.1666666666667,
+      "pay": 0.1184185181329766,
+      "kumulatif_pay": 0.6153559482727116,
+      "durus_kaybi_mwh": 40.026427,
+      "dusuk_perf_kaybi_mwh": 149.441954
+    },
+    {
+      "etiket": "7-8 m/s",
+      "kayip_mwh": 151.423205,
+      "kayip_tl": 35217.215459,
+      "saat": 780.0,
+      "pay": 0.09464012650768326,
+      "kumulatif_pay": 0.7099960747803948,
+      "durus_kaybi_mwh": 40.037234,
+      "dusuk_perf_kaybi_mwh": 111.385971
+    },
+    {
+      "etiket": "6-7 m/s",
+      "kayip_mwh": 118.61685,
+      "kayip_tl": 27513.707891,
+      "saat": 813.5,
+      "pay": 0.07413601957469391,
+      "kumulatif_pay": 0.7841320943550888,
+      "durus_kaybi_mwh": 36.544996,
+      "dusuk_perf_kaybi_mwh": 82.071854
+    },
+    {
+      "etiket": "13-15 m/s",
+      "kayip_mwh": 91.683464,
+      "kayip_tl": 18575.190925,
+      "saat": 445.8333333333333,
+      "pay": 0.05730254244468425,
+      "kumulatif_pay": 0.841434636799773,
+      "durus_kaybi_mwh": 44.4,
+      "dusuk_perf_kaybi_mwh": 47.283464
+    },
+    {
+      "etiket": "12-13 m/s",
+      "kayip_mwh": 80.875873,
+      "kayip_tl": 18575.074622,
+      "saat": 370.8333333333333,
+      "pay": 0.05054775357673433,
+      "kumulatif_pay": 0.8919823903765074,
+      "durus_kaybi_mwh": 19.061754,
+      "dusuk_perf_kaybi_mwh": 61.814119
+    },
+    {
+      "etiket": "5-6 m/s",
+      "kayip_mwh": 67.75429,
+      "kayip_tl": 15751.028679,
+      "saat": 690.1666666666666,
+      "pay": 0.042346710182486626,
+      "kumulatif_pay": 0.934329100558994,
+      "durus_kaybi_mwh": 16.480424,
+      "dusuk_perf_kaybi_mwh": 51.273866
+    },
+    {
+      "etiket": "15-20 m/s",
+      "kayip_mwh": 44.454081,
+      "kayip_tl": 8221.057765,
+      "saat": 417.3333333333333,
+      "pay": 0.0277839836346272,
+      "kumulatif_pay": 0.9621130841936212,
+      "durus_kaybi_mwh": 13.799999999999999,
+      "dusuk_perf_kaybi_mwh": 30.654081
+    },
+    {
+      "etiket": "4-5 m/s",
+      "kayip_mwh": 39.23493,
+      "kayip_tl": 8987.395187,
+      "saat": 653.0,
+      "pay": 0.02452199277330114,
+      "kumulatif_pay": 0.9866350769669223,
+      "durus_kaybi_mwh": 11.598762,
+      "dusuk_perf_kaybi_mwh": 27.636168
+    },
+    {
+      "etiket": "3-4 m/s",
+      "kayip_mwh": 20.013892,
+      "kayip_tl": 4407.212273,
+      "saat": 679.5,
+      "pay": 0.012508764893670756,
+      "kumulatif_pay": 0.9991438418605931,
+      "durus_kaybi_mwh": 6.926647,
+      "dusuk_perf_kaybi_mwh": 13.087245
+    },
+    {
+      "etiket": "20-30 m/s",
+      "kayip_mwh": 1.369844,
+      "kayip_tl": 198.994437,
+      "saat": 45.833333333333336,
+      "pay": 0.0008561581394066443,
+      "kumulatif_pay": 0.9999999999999998,
+      "durus_kaybi_mwh": 0.0,
+      "dusuk_perf_kaybi_mwh": 1.369844
+    }
+  ],
+  "pareto_ozet": {
+    "ay_ilk3_pay": 0.4455269658804334,
+    "ay_ilk3": [
+      "Ocak",
+      "Aralık",
+      "Ağustos"
+    ],
+    "ay_80_icin_n": 9,
+    "ruzgar_ilk3_pay": 0.496937430139735,
+    "ruzgar_ilk3": [
+      "10-11 m/s",
+      "9-10 m/s",
+      "8-9 m/s"
+    ],
+    "ruzgar_80_icin_n": 7
+  },
+  "durus_olaylari": {
+    "olay_sayisi": 582,
+    "olay_1saat_ustu": 62,
+    "en_buyuk5_mwh": 235.036335,
+    "en_buyuk5_tl": 45510.945578,
+    "en_buyuk5_pay": 0.5129981212438587,
+    "en_buyuk5_saat": 106.5,
+    "en_buyuk5": [
+      {
+        "baslangic": "24.01.2018 06:10",
+        "bitis": "26.01.2018 02:40",
+        "sure_saat": 44.5,
+        "kayip_mwh": 110.617464,
+        "kayip_tl": 19785.983063,
+        "ort_ruzgar": 9.574982670411984
+      },
+      {
+        "baslangic": "04.12.2018 21:40",
+        "bitis": "05.12.2018 13:20",
+        "sure_saat": 15.666666666666666,
+        "kayip_mwh": 34.185106,
+        "kayip_tl": 9959.110999999999,
+        "ort_ruzgar": 9.895541265957446
+      },
+      {
+        "baslangic": "25.02.2018 18:40",
+        "bitis": "26.02.2018 10:30",
+        "sure_saat": 15.833333333333334,
+        "kayip_mwh": 33.459651,
+        "kayip_tl": 5530.86731,
+        "ort_ruzgar": 8.896284263157895
+      },
+      {
+        "baslangic": "16.01.2018 01:50",
+        "bitis": "16.01.2018 10:30",
+        "sure_saat": 8.666666666666666,
+        "kayip_mwh": 31.183751,
+        "kayip_tl": 5693.447616,
+        "ort_ruzgar": 14.47524675
+      },
+      {
+        "baslangic": "14.01.2018 08:50",
+        "bitis": "15.01.2018 06:40",
+        "sure_saat": 21.833333333333332,
+        "kayip_mwh": 25.590363,
+        "kayip_tl": 4541.536589,
+        "ort_ruzgar": 7.134510549618321
+      }
+    ]
+  },
+  "tavan": {
+    "aralik_alt_kw": 3450.0,
+    "aralik_ust_kw": 3475.0,
+    "medyan_kw": 3461.6684569999998,
+    "saat": 107.33333333333333,
+    "kayip_mwh": 14.762543,
+    "kayip_tl": 2484.908447,
+    "aylar": [
+      "Ocak",
+      "Şubat",
+      "Mart",
+      "Kasım"
+    ]
+  },
+  "senaryolar": [
+    {
+      "kod": "S1",
+      "esik": 0.1,
+      "ad": "Duruş odaklı (%10)",
+      "alarm": 48,
+      "alarm_ayda": 4.0,
+      "kendiliginden_duzelen": 20,
+      "kendiliginden_duzelen_oran": 0.4166666666666667,
+      "kapsanan_kayip_mwh": 444.265571,
+      "kapsanan_kayip_pay": 0.2776678108381615,
+      "erken_yakalanan_mwh": 370.46403699999996,
+      "erken_yakalanan_tl": 72572.46515999999,
+      "erken_yakalanan_pay": 0.23154154826023565,
+      "onlenebilir_mwh": 170.60330175,
+      "onlenebilir_tl": 33231.10797524999,
+      "onlenebilir_pay": 0.10662776593751576,
+      "alarm_basi_onlenebilir_tl": 692.3147494843748,
+      "medyan_olay_saat": 2.25
+    },
+    {
+      "kod": "S2",
+      "esik": 0.5,
+      "ad": "Dengeli (%50)",
+      "alarm": 49,
+      "alarm_ayda": 4.083333333333333,
+      "kendiliginden_duzelen": 22,
+      "kendiliginden_duzelen_oran": 0.4489795918367347,
+      "kapsanan_kayip_mwh": 594.2942730000001,
+      "kapsanan_kayip_pay": 0.3714363672299214,
+      "erken_yakalanan_mwh": 520.8338439999999,
+      "erken_yakalanan_tl": 104627.926458,
+      "erken_yakalanan_pay": 0.32552329668126473,
+      "onlenebilir_mwh": 280.07375774999997,
+      "onlenebilir_tl": 54817.67981775,
+      "onlenebilir_pay": 0.1750472516081154,
+      "alarm_basi_onlenebilir_tl": 1118.7281595459185,
+      "medyan_olay_saat": 2.1666666666666665
+    },
+    {
+      "kod": "S3",
+      "esik": 0.8,
+      "ad": "Hassas (%80)",
+      "alarm": 261,
+      "alarm_ayda": 21.75,
+      "kendiliginden_duzelen": 165,
+      "kendiliginden_duzelen_oran": 0.632183908045977,
+      "kapsanan_kayip_mwh": 718.8051330000001,
+      "kapsanan_kayip_pay": 0.44925616731921714,
+      "erken_yakalanan_mwh": 596.24349,
+      "erken_yakalanan_tl": 122184.31893299999,
+      "erken_yakalanan_pay": 0.37265463587950465,
+      "onlenebilir_mwh": 304.86713699999996,
+      "onlenebilir_tl": 60972.952431749996,
+      "onlenebilir_pay": 0.19054321570934393,
+      "alarm_basi_onlenebilir_tl": 233.61284456609195,
+      "medyan_olay_saat": 1.5
+    }
+  ],
+  "onerilen_senaryo": "S2",
+  "onerilen": {
+    "kod": "S2",
+    "esik": 0.5,
+    "ad": "Dengeli (%50)",
+    "alarm": 49,
+    "alarm_ayda": 4.083333333333333,
+    "kendiliginden_duzelen": 22,
+    "kendiliginden_duzelen_oran": 0.4489795918367347,
+    "kapsanan_kayip_mwh": 594.2942730000001,
+    "kapsanan_kayip_pay": 0.3714363672299214,
+    "erken_yakalanan_mwh": 520.8338439999999,
+    "erken_yakalanan_tl": 104627.926458,
+    "erken_yakalanan_pay": 0.32552329668126473,
+    "onlenebilir_mwh": 280.07375774999997,
+    "onlenebilir_tl": 54817.67981775,
+    "onlenebilir_pay": 0.1750472516081154,
+    "alarm_basi_onlenebilir_tl": 1118.7281595459185,
+    "medyan_olay_saat": 2.1666666666666665
+  },
+  "duyarlilik": [
+    {
+      "mudahale_saat": 1,
+      "basari": 0.5,
+      "onlenebilir_mwh": 233.260088,
+      "onlenebilir_tl": 46310.266382
+    },
+    {
+      "mudahale_saat": 1,
+      "basari": 0.75,
+      "onlenebilir_mwh": 349.890132,
+      "onlenebilir_tl": 69465.399573
+    },
+    {
+      "mudahale_saat": 1,
+      "basari": 1.0,
+      "onlenebilir_mwh": 466.520176,
+      "onlenebilir_tl": 92620.532764
+    },
+    {
+      "mudahale_saat": 2,
+      "basari": 0.5,
+      "onlenebilir_mwh": 214.396077,
+      "onlenebilir_tl": 42296.245906
+    },
+    {
+      "mudahale_saat": 2,
+      "basari": 0.75,
+      "onlenebilir_mwh": 321.5941155,
+      "onlenebilir_tl": 63444.368858999995
+    },
+    {
+      "mudahale_saat": 2,
+      "basari": 1.0,
+      "onlenebilir_mwh": 428.792154,
+      "onlenebilir_tl": 84592.491812
+    },
+    {
+      "mudahale_saat": 4,
+      "basari": 0.5,
+      "onlenebilir_mwh": 186.7158385,
+      "onlenebilir_tl": 36545.1198785
+    },
+    {
+      "mudahale_saat": 4,
+      "basari": 0.75,
+      "onlenebilir_mwh": 280.07375774999997,
+      "onlenebilir_tl": 54817.67981775
+    },
+    {
+      "mudahale_saat": 4,
+      "basari": 1.0,
+      "onlenebilir_mwh": 373.431677,
+      "onlenebilir_tl": 73090.239757
+    },
+    {
+      "mudahale_saat": 8,
+      "basari": 0.5,
+      "onlenebilir_mwh": 146.083534,
+      "onlenebilir_tl": 27933.653718499998
+    },
+    {
+      "mudahale_saat": 8,
+      "basari": 0.75,
+      "onlenebilir_mwh": 219.12530099999998,
+      "onlenebilir_tl": 41900.48057775
+    },
+    {
+      "mudahale_saat": 8,
+      "basari": 1.0,
+      "onlenebilir_mwh": 292.167068,
+      "onlenebilir_tl": 55867.307436999996
+    },
+    {
+      "mudahale_saat": 24,
+      "basari": 0.5,
+      "onlenebilir_mwh": 75.53936350000001,
+      "onlenebilir_tl": 13172.9896825
+    },
+    {
+      "mudahale_saat": 24,
+      "basari": 0.75,
+      "onlenebilir_mwh": 113.30904525000001,
+      "onlenebilir_tl": 19759.484523749998
+    },
+    {
+      "mudahale_saat": 24,
+      "basari": 1.0,
+      "onlenebilir_mwh": 151.07872700000001,
+      "onlenebilir_tl": 26345.979365
+    }
+  ],
+  "duyarlilik_min_tl": 13172.9896825,
+  "duyarlilik_maks_tl": 92620.532764,
+  "tornado": [
+    {
+      "degisken": "Müdahale süresi (24 sa ↔ 1 sa)",
+      "dusuk_tl": 19759.484523749998,
+      "yuksek_tl": 69465.399573
+    },
+    {
+      "degisken": "Giderme başarısı (%50 ↔ %100)",
+      "dusuk_tl": 36545.1198785,
+      "yuksek_tl": 73090.239757
+    },
+    {
+      "degisken": "Elektrik fiyatı (−%20 ↔ +%20)",
+      "dusuk_tl": 43854.1438542,
+      "yuksek_tl": 65781.2157813
+    }
+  ],
+  "baz_onlenebilir_tl": 54817.67981775
+}

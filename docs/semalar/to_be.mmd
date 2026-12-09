@@ -1,0 +1,28 @@
+%%{init: {"theme": "neutral", "flowchart": {"nodeSpacing": 30, "rankSpacing": 40}}}%%
+flowchart TB
+    subgraph T["SCADA / Kural motoru"]
+        direction LR
+        B1([10 dk SCADA verisi]) --> B2[Teorik güç eğrisiyle<br/>karşılaştır]
+        B2 --> B3{1 saat boyunca<br/>üretim &lt; teorik × %50?}
+        B3 -- Hayır --> B1
+        B3 -- Evet --> B4[Alarm + tahmini<br/>kayıp TL/saat]
+    end
+    subgraph K["Nöbetçi mühendis"]
+        direction LR
+        B4 --> B5[Mobil bildirim]
+        B5 --> B6{Uzaktan triyaj<br/>≤ 30 dk}
+        B6 -- Uzaktan çözülür --> B7[Uzaktan reset /<br/>parametre düzeltme]
+        B6 -- Saha gerekir --> B8[CMMS iş emri<br/>otomatik açılır]
+    end
+    subgraph B["Bakım ekibi"]
+        direction LR
+        B8 --> B9[Sahaya müdahale<br/>hedef ≤ 4 saat]
+        B9 --> B10[Kapanış: kök neden<br/>kodu zorunlu]
+        B7 --> B10
+    end
+    subgraph F["Ticaret / Finans"]
+        direction LR
+        B4 --> B11[Ticarete üretim<br/>kısıtı bildirimi]
+        B10 --> B12[Aylık kayıp TL raporu<br/>Power BI]
+        B12 --> B13[Çeyreklik eşik<br/>gözden geçirme]
+    end

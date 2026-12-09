@@ -1,0 +1,4 @@
+﻿kod,esik,ad,alarm,alarm_ayda,kendiliginden_duzelen,kendiliginden_duzelen_oran,kapsanan_kayip_mwh,kapsanan_kayip_pay,erken_yakalanan_mwh,erken_yakalanan_tl,erken_yakalanan_pay,onlenebilir_mwh,onlenebilir_tl,onlenebilir_pay,alarm_basi_onlenebilir_tl,medyan_olay_saat
+S1,0.1000,Duruş odaklı (%10),48,4.0000,20,0.4167,444.2656,0.2777,370.4640,72572.4652,0.2315,170.6033,33231.1080,0.1066,692.3147,2.2500
+S2,0.5000,Dengeli (%50),49,4.0833,22,0.4490,594.2943,0.3714,520.8338,104627.9265,0.3255,280.0738,54817.6798,0.1750,1118.7282,2.1667
+S3,0.8000,Hassas (%80),261,21.7500,165,0.6322,718.8051,0.4493,596.2435,122184.3189,0.3727,304.8671,60972.9524,0.1905,233.6128,1.5000

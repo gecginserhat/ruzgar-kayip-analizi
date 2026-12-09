@@ -1,0 +1,26 @@
+%%{init: {"theme": "neutral", "flowchart": {"nodeSpacing": 30, "rankSpacing": 40}}}%%
+flowchart TB
+    subgraph T["Türbin / SCADA"]
+        direction LR
+        A1([Türbin arıza ile durur]) --> A2[SCADA trip alarmı]
+        A0([Türbin çalışıyor ama<br/>eğrinin altında]) -.-> A3[İzlenmiyor]
+    end
+    subgraph K["Kontrol odası / Santral"]
+        direction LR
+        A2 --> A4{Mesai içi mi?}
+        A4 -- Evet --> A5[Operatör fark eder]
+        A4 -- Hayır --> A6[Ertesi gün<br/>günlük raporda görülür]
+        A6 --> A5
+    end
+    subgraph B["Bakım ekibi"]
+        direction LR
+        A5 --> A7[Telefonla bakım ekibi aranır]
+        A7 --> A8[Saha ziyareti planlanır]
+        A8 --> A9[Arıza giderilir]
+        A9 --> A10[Kayıt serbest metin,<br/>kök neden kodu yok]
+    end
+    subgraph F["Finans / Ticaret"]
+        direction LR
+        A10 -.-> A11[Kayıp TL hesaplanmaz]
+        A2 -.-> A12[Ticaret ekibi duruşu<br/>geç öğrenir → dengesizlik]
+    end

@@ -1,0 +1,197 @@
+{
+  "scada_kayit": 50530,
+  "beklenen_kayit": 52560,
+  "eksik_kayit": 2030,
+  "eksik_saat": 338.3333333333333,
+  "eksik_oran": 0.038622526636225264,
+  "eksik_blok": 32,
+  "eksik_blok_1saat_ustu": 16,
+  "tekrar_zaman": 0,
+  "negatif_kayit": 57,
+  "negatif_min_kw": -2.47140502929687,
+  "nominal_asan_kayit": 2881,
+  "fiziksel_disi": 0,
+  "aykiri_alt": 1996,
+  "aykiri_ust": 242,
+  "tavan_suphesi": 164,
+  "ptf_saat": 8760,
+  "ptf_eslesmeyen_kayit": 0,
+  "ptf_ort": 231.63636187214613,
+  "ptf_min": 0.0,
+  "ptf_maks": 375.79,
+  "ptf_sifir_saat": 4,
+  "ptf_dosya": "PTF-01012018-31122018.xlsx",
+  "ptf_sutunlar": [
+    "Tarih",
+    "Saat",
+    "PTF (TL/MWh)"
+  ],
+  "sifir_ve_alti_kayit": 3514,
+  "sifir_histogram": [
+    {
+      "aralik": "(0, 1] kW",
+      "kayit": 31
+    },
+    {
+      "aralik": "(1, 5] kW",
+      "kayit": 105
+    },
+    {
+      "aralik": "(5, 10] kW",
+      "kayit": 131
+    },
+    {
+      "aralik": "(10, 20] kW",
+      "kayit": 290
+    },
+    {
+      "aralik": "(20, 50] kW",
+      "kayit": 804
+    },
+    {
+      "aralik": "(50, 100] kW",
+      "kayit": 1211
+    }
+  ],
+  "duyarlilik_cutin": [
+    {
+      "cutin": 3.0,
+      "durus_saat": 590.8333333333334,
+      "durus_kaybi_mwh": 463.0489948200875
+    },
+    {
+      "cutin": 3.4,
+      "durus_saat": 400.0,
+      "durus_kaybi_mwh": 458.1621593002923
+    },
+    {
+      "cutin": 4.0,
+      "durus_saat": 298.6666666666667,
+      "durus_kaybi_mwh": 451.23550725134055
+    }
+  ],
+  "cutin_tablosu": [
+    {
+      "hiz": 2.9,
+      "medyan_kw": 0.0,
+      "sifir_payi": 0.7711670480549199
+    },
+    {
+      "hiz": 3.0,
+      "medyan_kw": 0.0,
+      "sifir_payi": 0.7302904564315352
+    },
+    {
+      "hiz": 3.1,
+      "medyan_kw": 0.0,
+      "sifir_payi": 0.6594724220623501
+    },
+    {
+      "hiz": 3.2,
+      "medyan_kw": 0.0,
+      "sifir_payi": 0.6188340807174888
+    },
+    {
+      "hiz": 3.3,
+      "medyan_kw": 0.0,
+      "sifir_payi": 0.5707547169811321
+    },
+    {
+      "hiz": 3.4,
+      "medyan_kw": 6.63353300094604,
+      "sifir_payi": 0.46684350132625996
+    },
+    {
+      "hiz": 3.5,
+      "medyan_kw": 22.3444595336914,
+      "sifir_payi": 0.3798449612403101
+    },
+    {
+      "hiz": 3.6,
+      "medyan_kw": 37.5019989013671,
+      "sifir_payi": 0.27989821882951654
+    },
+    {
+      "hiz": 3.7,
+      "medyan_kw": 52.8198585510253,
+      "sifir_payi": 0.20610687022900764
+    },
+    {
+      "hiz": 3.8,
+      "medyan_kw": 68.9638404846191,
+      "sifir_payi": 0.125
+    },
+    {
+      "hiz": 3.9,
+      "medyan_kw": 79.29162979125971,
+      "sifir_payi": 0.12299465240641712
+    },
+    {
+      "hiz": 4.0,
+      "medyan_kw": 95.0123825073242,
+      "sifir_payi": 0.11369509043927649
+    }
+  ],
+  "uzun_bloklar": [
+    {
+      "baslangic": "2018-01-26 06:30:00",
+      "bitis": "2018-01-30 14:40:00",
+      "kayit": 625,
+      "saat": 104.16666666666667
+    },
+    {
+      "baslangic": "2018-09-28 21:30:00",
+      "bitis": "2018-10-02 16:30:00",
+      "kayit": 546,
+      "saat": 91.0
+    },
+    {
+      "baslangic": "2018-11-10 21:20:00",
+      "bitis": "2018-11-14 12:00:00",
+      "kayit": 520,
+      "saat": 86.66666666666667
+    },
+    {
+      "baslangic": "2018-10-02 18:20:00",
+      "bitis": "2018-10-03 06:30:00",
+      "kayit": 73,
+      "saat": 12.166666666666666
+    },
+    {
+      "baslangic": "2018-10-03 06:50:00",
+      "bitis": "2018-10-03 14:10:00",
+      "kayit": 44,
+      "saat": 7.333333333333333
+    },
+    {
+      "baslangic": "2018-06-04 06:50:00",
+      "bitis": "2018-06-04 13:10:00",
+      "kayit": 38,
+      "saat": 6.333333333333333
+    },
+    {
+      "baslangic": "2018-06-27 08:50:00",
+      "bitis": "2018-06-27 14:00:00",
+      "kayit": 31,
+      "saat": 5.166666666666667
+    },
+    {
+      "baslangic": "2018-08-17 06:30:00",
+      "bitis": "2018-08-17 10:10:00",
+      "kayit": 22,
+      "saat": 3.6666666666666665
+    },
+    {
+      "baslangic": "2018-10-30 11:10:00",
+      "bitis": "2018-10-30 14:30:00",
+      "kayit": 20,
+      "saat": 3.3333333333333335
+    },
+    {
+      "baslangic": "2018-01-04 09:50:00",
+      "bitis": "2018-01-04 12:40:00",
+      "kayit": 17,
+      "saat": 2.8333333333333335
+    }
+  ]
+}
