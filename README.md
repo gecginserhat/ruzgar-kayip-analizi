@@ -27,7 +27,9 @@ bir bakım süreciyle önlenebilir?*
    alarm sayısı, gereksiz alarm, erken yakalanan ve önlenebilir kayıp karşılaştırıldı.
 6. **Duyarlılık** — Müdahale süresi, giderme payı ve fiyat.
 7. **İş analizi** — Paydaş/RACI, AS-IS/TO-BE, BRD (MoSCoW), user story'ler, Power BI kiti, sunum.
-
+## Bakım süreci: mevcut ve önerilen
+![AS-IS](docs/semalar/as_is.png)
+![TO-BE](docs/semalar/to_be.png)
 ## Klasör yapısı
 ```
 ruzgar-kayip-analizi/
